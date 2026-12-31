@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- CORRECTION : lang="fr" au lieu de "en" -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Affichage des Joueurs</title>
+</head>
+<body>
+  <h1>TABLEAU DES joueurs</h1>
+  <!-- CORRECTION : suppression de <?= $nom ?> car $nom n'est pas définie dans index.php
+       (provoquait Warning: Undefined variable $nom). -->
+
+  <!-- CORRECTION : ne pas imbriquer un lien <a> dans un <button> (HTML invalide). -->
+  <a href="form.php">Ajouter</a>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Date de naissance</th>
+        <th>Position 1</th>
+        <th>Position 2</th>
+        <th>Suppression</th>
+      </tr>
+    </thead>
+    <!-- CORRECTION : les lignes de données doivent être dans <tbody> et non dans <thead> -->
+    <tbody>
+      <?php foreach ($joueurs as $index => $j): ?>
+        <!-- CORRECTION : ajout de id="joueur-..." pour être compatible avec Script.js -->
+        <tr id="joueur-<?= $index ?>">
+          <!-- CORRECTION : htmlspecialchars() protège contre l'injection HTML/XSS,
+               et ?? gère les anciennes entrées incomplètes (ex. "position" sans "s" ou valeurs null). -->
+          <td><?= htmlspecialchars($j["nom"] ?? 'Non renseigné') ?></td>
+          <td><?= htmlspecialchars($j["dateNaissance"] ?? 'Non renseignée') ?></td>
+          <td><?= htmlspecialchars($j["positions"][0] ?? $j["position"][0] ?? 'pas de position') ?></td>
+          <td><?= htmlspecialchars($j["positions"][1] ?? $j["position"][1] ?? 'pas de position') ?></td>
+          <td>
+            <!-- CORRECTION : respect de la majuscule "Supprimer.php" et suppression des espaces autour de ?id=
+                 (avant : "supprimer.php ?id=0 ", l'espace avant ? provoquait une erreur 404). -->
+            <a href="Supprimer.php?id=<?= $index ?>">SupprimerAvecUnset</a>
+          </td>
+        </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+  <script src="Script.js"></script>
+</body>
+</html>
